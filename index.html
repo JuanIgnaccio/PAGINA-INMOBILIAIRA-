@@ -1,73 +1,182 @@
-from PIL import Image, ImageDraw, ImageFont
-import textwrap
-
-bg_color = "#0f172a"
-accent_color = "#10b981"
-white_color = "#ffffff"
-text_color = "#cbd5e1"
-W, H = 1080, 1080
-
-def get_font(size, bold=False):
-    try:
-        font_path = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf' if bold else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-        return ImageFont.truetype(font_path, size)
-    except:
-        return ImageFont.load_default()
-
-def create_carousel_slide(filename, overline, title_lines, body_text, slide_num, total_slides):
-    img = Image.new("RGB", (W, H), bg_color)
-    draw = ImageDraw.Draw(img)
-    
-    # Línea decorativa
-    draw.rectangle([100, 120, 250, 130], fill=accent_color)
-    
-    f_overline = get_font(30, bold=True)
-    f_title = get_font(60, bold=True)
-    f_body = get_font(40, bold=False)
-    f_footer = get_font(30, bold=True)
-    
-    y_text = 180
-    if overline:
-        draw.text((100, y_text), overline.upper(), font=f_overline, fill=accent_color)
-        y_text += 60
-    
-    if title_lines:
-        for line in title_lines:
-            draw.text((100, y_text), line, font=f_title, fill=white_color)
-            y_text += 80
-        y_text += 50
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JIL Relocation | Asesor de Búsqueda Inmobiliaria en CABA</title>
+    <style>
+        /* Paleta de colores basada en tu Instagram */
+        :root {
+            --bg-color: #0f172a;
+            --accent-color: #10b981;
+            --text-color: #cbd5e1;
+            --white: #ffffff;
+        }
         
-    if body_text:
-        lines_body = textwrap.wrap(body_text, width=35)
-        for line in lines_body:
-            draw.text((100, y_text), line, font=f_body, fill=text_color)
-            y_text += 60
-            
-    # Footer
-    draw.text((100, H - 120), "JIL RELOCATION.", font=f_footer, fill=white_color)
-    
-    # Slide indicator
-    if total_slides > 1:
-        indicator_text = f"{slide_num} / {total_slides}" if slide_num < total_slides else "FIN"
-        draw.text((W - 200, H - 120), indicator_text, font=f_footer, fill=accent_color)
-    
-    img.save(filename)
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
 
-# POST 1: SERVICIOS
-create_carousel_slide("Post1_Slide1.png", "El Servicio", ["QUÉ HACEMOS", "POR VOS EN CABA."], "", 1, 4)
-create_carousel_slide("Post1_Slide2.png", "Búsqueda", ["ASESORÍA DE", "BÚSQUEDA"], "Buscamos, visitamos y filtramos departamentos en Capital Federal según tus exigencias, gustos y presupuesto exacto.", 2, 4)
-create_carousel_slide("Post1_Slide3.png", "Auditoría", ["INSPECCIÓN", "PRESENCIAL"], "Visitamos el departamento por vos. Verificamos el estado real del inmueble, ruidos, posibles humedades y te enviamos un recorrido detallado en video.", 3, 4)
-create_carousel_slide("Post1_Slide4.png", "Representación", ["TU ASESOR", "INMOBILIARIO"], "Revisamos tu contrato para asegurar que todo esté en regla. Representamos tus intereses y negociamos por vos.", 4, 4)
+        /* Encabezado */
+        header {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(16,185,129,0.1) 0%, var(--bg-color) 100%);
+            border-bottom: 2px solid rgba(16, 185, 129, 0.2);
+        }
 
-# POST 2: BENEFICIOS Y FACILIDADES
-create_carousel_slide("Post2_Slide1.png", "Los Beneficios", ["POR QUÉ ELEGIR", "JIL RELOCATION."], "", 1, 4)
-create_carousel_slide("Post2_Slide2.png", "Ahorro", ["NI VUELOS", "NI HOTELES"], "Evitá gastar fortunas en viajar a Buenos Aires solo para ver departamentos que en persona terminan siendo una decepción.", 2, 4)
-create_carousel_slide("Post2_Slide3.png", "Tranquilidad", ["MUDANZA", "CERO ESTRÉS"], "Nos encargamos de la burocracia, las visitas y la recolección de firmas. Vos seguís con tu vida normal en tu provincia.", 3, 4)
-create_carousel_slide("Post2_Slide4.png", "Facilidad", ["VIAJÁ SOLO", "A FIRMAR"], "Tu única tarea será armar las valijas y presentarte el día de la firma para recibir las llaves de tu nuevo hogar en CABA.", 4, 4)
+        h1 {
+            color: var(--white);
+            margin: 0;
+            font-size: 3rem;
+            letter-spacing: 2px;
+        }
 
-# POST 3: CONTACTO
-create_carousel_slide("Post3_Slide1.png", "El Próximo Paso", ["EMPECEMOS TU", "BÚSQUEDA HOY."], "", 1, 3)
-create_carousel_slide("Post3_Slide2.png", "Asesoría", ["HABLEMOS DE", "TU PERFIL"], "Contanos qué buscás, cuál es tu presupuesto mensual y qué tipo de garantía tenés. Nosotros armamos la estrategia.", 2, 3)
-create_carousel_slide("Post3_Slide3.png", "Contacto", ["ENVIANOS UN", "MENSAJE"], "Hacé clic en el enlace de nuestra biografía de Instagram o envianos un Mensaje Directo para coordinar tu consulta gratuita.", 3, 3)
+        h2 {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            margin-top: 0.5rem;
+            font-weight: 400;
+        }
 
-print("Todas las placas con los textos finales actualizados fueron generadas.")
+        /* Secciones */
+        section {
+            padding: 4rem 2rem;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .section-title {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        /* Tarjetas de Servicios y Beneficios */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+
+        .card h3 {
+            color: var(--white);
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        /* Botón de Contacto */
+        .cta-container {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 3rem;
+            background: rgba(16, 185, 129, 0.05);
+            border-radius: 8px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            margin-top: 1.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #0e9f6e;
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0,0,0,0.3);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>JIL RELOCATION.</h1>
+        <h2>Tu Asesor de Búsqueda Inmobiliaria en CABA</h2>
+    </header>
+
+    <section id="servicios">
+        <div class="section-title">El Servicio</div>
+        <div class="grid">
+            <div class="card">
+                <h3>Asesoría de Búsqueda</h3>
+                <p>Buscamos, visitamos y filtramos departamentos en Capital Federal según tus exigencias, gustos y presupuesto exacto.</p>
+            </div>
+            <div class="card">
+                <h3>Inspección Presencial</h3>
+                <p>Visitamos el departamento por vos. Verificamos el estado real del inmueble, ruidos, posibles humedades y te enviamos un recorrido detallado en video.</p>
+            </div>
+            <div class="card">
+                <h3>Protección en el Contrato</h3>
+                <p>Revisamos cada cláusula para asegurar que todo esté en regla. Representamos tus intereses frente a las inmobiliarias y negociamos por vos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios">
+        <div class="section-title">Los Beneficios</div>
+        <div class="grid">
+            <div class="card">
+                <h3>Ni vuelos ni hoteles</h3>
+                <p>Evitá gastar fortunas en viajar a Buenos Aires solo para ver departamentos que en persona terminan siendo una decepción.</p>
+            </div>
+            <div class="card">
+                <h3>Mudanza cero estrés</h3>
+                <p>Nos encargamos de la burocracia, las visitas y la recolección de firmas. Vos seguís con tu vida normal en tu provincia.</p>
+            </div>
+            <div class="card">
+                <h3>Viajá solo a firmar</h3>
+                <p>Tu única tarea será armar las valijas y presentarte el día de la firma para recibir las llaves de tu nuevo hogar.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="cta-container">
+            <h3 style="color: var(--white); font-size: 2rem; margin-top: 0;">Empecemos tu búsqueda hoy</h3>
+            <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Contanos qué buscás, cuál es tu presupuesto mensual y qué tipo de garantía tenés. Nosotros armamos la estrategia.</p>
+            <!-- REEMPLAZÁ EL ENLACE CON TU WA.LINK DE WHATSAPP -->
+            <a href="https://wa.me/54911XXXXXXXX" class="btn" target="_blank">Envianos un WhatsApp</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 JIL Relocation. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
